@@ -189,6 +189,11 @@ async function main() {
   const server = new Server({
     name: "mcp-docs-service",
     version: "0.5.2",
+  },
+  {
+    capabilities: {
+      tools: {},
+    },
   });
 
   // Tool handlers
@@ -276,7 +281,7 @@ async function main() {
           inputSchema: zodToJsonSchema(UpdateNavigationOrderSchema) as any,
         },
         {
-          name: "create_documentation_section",
+          name: "create_section",
           description: "Create a new navigation section with an index.md file.",
           inputSchema: zodToJsonSchema(CreateSectionSchema) as any,
         },
